@@ -1,0 +1,7 @@
+services:
+  epilogue-official-site:
+    image: epilogue-official-site:${EPILOGUE_SITE_VERSION:-latest}
+    container_name: epilogue-official-site
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:18080:80"
