@@ -162,9 +162,14 @@ img {
 }
 
 .brand-mark,
-.nav-links {
+.nav-links,
+.topbar-actions {
   display: flex;
   align-items: center;
+}
+
+.topbar-actions {
+  gap: 8px;
 }
 
 .brand-mark {
@@ -206,6 +211,31 @@ img {
   color: var(--paper);
   background: rgba(255, 79, 143, 0.18);
   outline: none;
+}
+
+.language-toggle {
+  min-width: 54px;
+  min-height: 48px;
+  border: 1px solid rgba(110, 231, 255, 0.42);
+  padding: 0 12px;
+  color: var(--cyan);
+  background:
+    linear-gradient(135deg, rgba(110, 231, 255, 0.12), rgba(255, 79, 143, 0.12)),
+    rgba(9, 7, 11, 0.62);
+  box-shadow: 4px 4px 0 rgba(255, 79, 143, 0.28);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  transition: transform 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.language-toggle:hover,
+.language-toggle:focus-visible {
+  color: var(--paper);
+  border-color: rgba(255, 211, 107, 0.78);
+  outline: none;
+  transform: translate(-1px, -1px);
 }
 
 .hero-content {
@@ -826,6 +856,10 @@ h1 {
 
   .nav-links {
     display: none;
+  }
+
+  .topbar-actions {
+    margin-left: auto;
   }
 
   h1 {
