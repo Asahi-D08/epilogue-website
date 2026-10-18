@@ -1,26 +1,23 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import {
-  BookOpen,
-  BriefcaseBusiness,
   ChevronRight,
   Eye,
-  Gamepad2,
-  Image,
   MessageSquareText,
   Mic2,
   MonitorUp,
-  Search,
+  Package,
   Sparkles
 } from 'lucide-react'
 import character from './assets/character.png'
 import characterAlt from './assets/character-2.png'
-import bookClosed from './assets/book-closed.png'
+import conceptPortrait from './assets/character-3.png'
 
-const CONSOLE_URL = '#signup'
+const BAIDU_URL = 'https://pan.baidu.com/s/1wjxTfZ981szhskGTXoOgNA?pwd=0721'
+const GITHUB_URL = 'https://github.com/Asahi-D08/desktop-pet-Epilogue'
 
-const sceneIcons = [Gamepad2, BookOpen, BriefcaseBusiness, Eye]
-const featureIcons = [MonitorUp, Search, MessageSquareText, Mic2, Image, Sparkles]
+const sceneIcons = [MessageSquareText, Sparkles, Mic2, Eye]
+const featureIcons = [MonitorUp, MessageSquareText, Sparkles, Mic2, Eye, Package]
 
 const copy = {
   en: {
@@ -31,102 +28,101 @@ const copy = {
       concept: 'Concept',
       scenes: 'Scenes',
       features: 'Features',
-      signup: 'Reserve'
+      signup: 'Download'
     },
     languageToggle: {
       current: 'EN',
       ariaLabel: 'Switch language to Chinese'
     },
     hero: {
-      eyebrow: ['FINAL QUEST CLEARED', 'AFTER STORY ONLINE'],
-      lede: 'After the game ends, she stays on your desktop for the next chapter.',
+      eyebrow: ['SHINKU ON DESKTOP', 'AFTER STORY ONLINE'],
+      lede: 'After the story ends, Shinku stays on your desktop.',
       subcopy:
-        'epiloguebot is an AI companion grown from a desktop-pet demo: it chats, reads your screen, listens to you, and keeps the same companion identity across games, reading, and work.',
-      primaryCta: 'Reserve access',
+        'A single-character desktop pet. Chinese on screen, Japanese when she speaks. Connect any OpenAI-compatible chat API. Voice and screen-glancing stay optional.',
       secondaryCta: 'Explore the concept',
-      characterAria: 'epiloguebot desktop companion character',
-      characterAlt: 'epiloguebot anime desktop companion',
-      terminalTitle: 'SCREEN_CONTEXT.LOG',
-      terminalStrong: 'Detected: Boss phase two / low potions / teammate down',
-      terminalText: 'Suggestion: create distance first, then punish after the recovery window.',
-      dialogueSpeaker: 'epiloguebot',
-      dialogueText:
-        'After the results screen closes, I am still here. The next match, next page, or next email can all start with me.'
+      characterAria: 'Shinku desktop pet',
+      characterAlt: 'Shinku anime desktop companion',
+      terminalTitle: 'SCREEN_GLANCE.LOG',
+      terminalStrong: 'Still at the desk / code on screen / late hour',
+      terminalText: '……You are still up. Rest a little, okay?',
+      dialogueSpeaker: 'Shinku',
+      dialogueText: '……I am awake. Let us get through today together.'
     },
     beatsAria: 'Product rhythm',
-    beats: ['Battle cleared', 'Back to desktop', 'Character remains', 'Next chapter starts'],
+    beats: ['Window opens', 'She stays', 'You type', 'She answers'],
     concept: {
       kicker: 'PRODUCT THESIS',
-      title: 'Not an NPC inside the game, but a companion after it ends.',
+      title: 'One character on the desktop, not another chat tab.',
       body:
-        'epilogue starts from the idea of the story after the ending. Most AI tools ask you to switch windows, rebuild context, and explain what you are doing again. epiloguebot moves closer to the desktop instead, observes the current scene as a character, and answers only when it can be short, precise, and emotionally present.',
-      artAria: 'Closed book representing the waiting companion',
-      bookAlt: 'epiloguebot standby book form',
-      standby: 'standby mode'
+        'epilogue is the desktop pet built around Shinku. The first launch asks for a chat API. Replies appear in Chinese beside the portrait, and can be spoken in Japanese. On a timer she may glance at the screen and decide whether to speak. Text chat works before any voice pack is installed.',
+      artAria: 'Shinku stays on the desktop as a portrait',
+      portraitAlt: 'Shinku on the desktop',
+      caption: 'on the desktop'
     },
     scenesHeading: {
-      kicker: 'COMPANION MODES',
-      title: 'Four daily modes, one desktop character.'
+      kicker: 'HOW SHE STAYS',
+      title: 'Four things she actually does.'
     },
     scenes: [
       {
-        title: 'Play games with you',
-        kicker: 'Guides / review / teammate morale',
+        title: 'Talk through your own API',
+        kicker: 'OpenAI / relay / Ollama',
         copy:
-          'Reads objectives, boss mechanics, and inventory states, then gives suggestions without breaking your play rhythm.'
+          'The first window asks for an API address, key, and model. Pick a model from the list, test the connection, then start chatting.'
       },
       {
-        title: 'Read with you',
-        kicker: 'Excerpts / explanations / chapter pacing',
+        title: 'Portraits follow the line',
+        kicker: 'Ten emotions / changing stills',
         copy:
-          'Turns dense material into clear notes, catches questions when you pause, and remembers where you left off.'
+          'Each reply carries an emotion. The portrait switches with the line, and the same mood can show a different still.'
       },
       {
-        title: 'Work with you',
-        kicker: 'Meetings / drafts / task cleanup',
+        title: 'Japanese voice, optional',
+        kicker: 'GPT-SoVITS / a switch',
         copy:
-          'Stays at the edge of the desktop and turns what is on screen into next actions, without becoming another heavy tool.'
+          'When voice is on, she speaks the Japanese line. Turn it off and the Chinese text still arrives. A failed voice never blocks the chat.'
       },
       {
-        title: 'Read your screen',
-        kicker: 'Context / multimodal / low interruption',
+        title: 'She may glance at the screen',
+        kicker: 'About every 90 seconds / often quiet',
         copy:
-          'Understands screenshots, windows, and image inputs, then decides whether speaking up is actually useful.'
+          'On a timer she can look at the desktop and speak only if something changed. Typing, a recent message, or a private window keeps her quiet.'
       }
     ],
     featuresHeading: {
       kicker: 'WHAT IT CAN DO',
-      title: 'Put chat intelligence inside a companion character.'
+      title: 'A desktop character, with the extras left optional.'
     },
     features: [
-      { label: 'Transparent always-on-top pet', text: 'Lives like a game HUD without covering your main window.' },
-      { label: 'Guide search', text: 'Turns levels, errors, and jargon into short executable advice.' },
-      { label: 'Streaming chat', text: 'Replies arrive character by character, preserving presence and rhythm.' },
-      { label: 'Voice dialogue', text: 'Speech input and spoken output make the character feel nearby.' },
-      { label: 'Image understanding', text: 'Screenshots, questions, and interfaces can all become context.' },
-      { label: 'Skin system', text: 'Character appearance is separate from capability, ready for more companion forms.' }
+      { label: 'Frameless always-on-top window', text: 'Drag her anywhere. Double-click opens history. The tray holds settings and quit.' },
+      { label: 'Input under the portrait', text: 'Enter sends. You do not open the history panel just to say something.' },
+      { label: 'Chinese on screen', text: 'The bubble and the log show Chinese. Japanese is only for speech.' },
+      { label: 'Voice you can switch off', text: 'Off means no speech request at all. On, text appears first and audio follows.' },
+      { label: 'Screen glance you can turn off', text: 'Set the interval, whether a message resets the timer, and how long she stays quiet. Screenshots are not saved.' },
+      { label: 'Install only what you need', text: 'Windows pack: the pet itself, an optional voice engine, and an optional local chat installer.' }
     ],
     demo: {
-      kicker: 'LIVE DESKTOP FEELING',
-      title: 'This website sells the feeling of the product before it sells the admin system.',
+      kicker: 'ON THE DESKTOP',
+      title: 'She sits in the corner and answers like she is still here.',
       body:
-        'The character floats lightly in the corner. Guide tips appear like in-game comms. During reading, she becomes a note partner; during work, she quiets down and leaves only the next action.',
-      boardAria: 'Product usage preview',
-      gameLabel: 'QUEST CLEAR',
-      gameTitle: 'Abyss Corridor B3',
-      gameText: 'There is still a hidden chest. Do not quit yet.',
-      readLabel: 'READING NOTE',
-      readTitle: 'This passage means: character memory starts crossing into reality.',
-      readText: 'I can turn it into three notes.',
-      characterAlt: 'epiloguebot work mode character preview'
+        'The portrait changes with the line. A bubble types the Chinese reply. If voice is on, Japanese follows. If the screen has not changed, she stays quiet.',
+      boardAria: 'Desktop pet preview',
+      gameLabel: 'SCREEN GLANCE',
+      gameTitle: 'Still writing, late',
+      gameText: '……It is late. Rest a little first.',
+      readLabel: 'ON SCREEN',
+      readTitle: 'Chinese shows in the bubble.',
+      readText: 'Japanese is spoken only when voice is on.',
+      characterAlt: 'Shinku desktop pet preview'
+    },
+    download: {
+      baidu: 'Baidu Netdisk',
+      github: 'GitHub'
     },
     signup: {
-      kicker: 'NEXT BUILD',
-      title: 'Before the admin system connects, establish the product feeling first.',
-      body:
-        'The registration button will later connect to your backend management system. For now, the site carries the brand, design thesis, and core capability story.',
-      aria: 'Reserve access to epilogue',
-      cta: 'Reserve access'
+      kicker: 'WINDOWS',
+      title: 'Download Shinku for Windows.',
+      body: 'Baidu Netdisk file ShinkuPet-Windows.zip, extraction code 0721. Unzip the outer archive first: the core pet is required, the voice engine and local chat installer are optional. GitHub has the source.'
     }
   },
   zh: {
@@ -137,95 +133,96 @@ const copy = {
       concept: '理念',
       scenes: '场景',
       features: '能力',
-      signup: '预约'
+      signup: '下载'
     },
     languageToggle: {
       current: '中文',
       ariaLabel: 'Switch language to English'
     },
     hero: {
-      eyebrow: ['FINAL QUEST CLEARED', 'AFTER STORY ONLINE'],
-      lede: '游戏结束后，她仍在桌面陪你继续下一章。',
+      eyebrow: ['SHINKU ON DESKTOP', 'AFTER STORY ONLINE'],
+      lede: '故事结束后，真红留在你的桌面上。',
       subcopy:
-        'epiloguebot 是一个从 Demo 桌宠长出来的 AI 角色：会聊天、能看屏幕、能听你说话，在游戏、阅读和工作之间保持同一个陪伴身份。',
-      primaryCta: '预约注册',
+        '单角色桌宠。屏幕上是中文，开口时是日语。聊天接任意 OpenAI 兼容接口。语音和看屏幕都可以不装、不打开。',
       secondaryCta: '了解产品理念',
-      characterAria: 'epiloguebot 桌面角色形象',
-      characterAlt: 'epiloguebot 动漫桌面角色',
-      terminalTitle: 'SCREEN_CONTEXT.LOG',
-      terminalStrong: '识别到：Boss 二阶段 / 血瓶不足 / 队友倒地',
-      terminalText: '建议：先拉开距离，等硬直后补一次控制。',
-      dialogueSpeaker: 'epiloguebot',
-      dialogueText: '结算画面关掉以后，我还在。下一局、下一页、下一封邮件，都可以叫我。'
+      characterAria: '真红桌宠',
+      characterAlt: '真红桌面角色',
+      terminalTitle: 'SCREEN_GLANCE.LOG',
+      terminalStrong: '还在桌前 / 屏幕上是代码 / 已经很晚',
+      terminalText: '……这么晚了，先休息一下吧。',
+      dialogueSpeaker: '真红',
+      dialogueText: '……嗯，醒了哦。今天也一起好好过吧。'
     },
     beatsAria: '产品节奏',
-    beats: ['战斗结束', '回到桌面', '角色仍在', '下一章开始'],
+    beats: ['窗口打开', '她留在桌面', '你输入', '她回答'],
     concept: {
       kicker: 'PRODUCT THESIS',
-      title: '不是游戏里的 NPC，而是结束后的同伴。',
+      title: '一个留在桌面上的角色，而不是再开一个聊天页。',
       body:
-        'epilogue 的设计理念来自“结尾之后的故事”。很多 AI 工具要求你切换窗口、整理上下文、重新解释自己在做什么；epiloguebot 反过来贴近桌面，以角色的方式观察当前场景，在你需要时给出短、准、带情绪温度的回应。',
-      artAria: '合上的书本代表等待中的角色',
-      bookAlt: 'epiloguebot 待机书本形态',
-      standby: 'standby mode'
+        'epilogue 是围绕二阶堂真红做的桌宠。第一次启动先填聊天 API。回复用中文显示在立绘旁边，需要时再用日语朗读。她也可以隔一会儿看一眼屏幕，决定要不要开口。不装语音包，文字聊天也能用。',
+      artAria: '真红以立绘留在桌面',
+      portraitAlt: '真红桌面立绘',
+      caption: '留在桌面'
     },
     scenesHeading: {
-      kicker: 'COMPANION MODES',
-      title: '四种日常场景，同一个桌面角色。'
+      kicker: 'HOW SHE STAYS',
+      title: '她实际会做的四件事。'
     },
     scenes: [
       {
-        title: '陪你打游戏',
-        kicker: '攻略 / 复盘 / 队友情绪安抚',
-        copy: '读屏识别任务目标、Boss 机制和背包状态，边玩边给出不打断节奏的建议。'
+        title: '用你自己的接口聊天',
+        kicker: 'OpenAI / 中转站 / Ollama',
+        copy: '开屏填写 API 地址、Key 和模型，获取模型列表并测试连接后即可开始。'
       },
       {
-        title: '陪你读书',
-        kicker: '摘录 / 解释 / 章节陪跑',
-        copy: '把长段材料拆成可理解的笔记，在你停顿时接住问题，也记得你刚刚读到哪里。'
+        title: '立绘跟着台词变',
+        kicker: '十种情绪 / 同情绪换图',
+        copy: '每一句回复带一个情绪。立绘随台词切换，同一种心情也可以换成另一张。'
       },
       {
-        title: '陪你工作',
-        kicker: '会议 / 草稿 / 任务整理',
-        copy: '停在桌面边缘，帮你把屏幕上的信息整理成下一步行动，而不是再开一个复杂工具。'
+        title: '日语语音，可以关掉',
+        kicker: 'GPT-SoVITS / 开关',
+        copy: '打开语音时她朗读对应的日语。关掉之后中文照样出现。语音失败不会挡住文字。'
       },
       {
-        title: '读取你的屏幕',
-        kicker: '上下文 / 多模态 / 低侵入',
-        copy: '理解截图、窗口和图片输入，知道你正在面对什么，再决定要不要开口。'
+        title: '可以看一眼屏幕',
+        kicker: '默认约 90 秒 / 经常不说话',
+        copy: '到点才看桌面，画面没变化就保持安静。你正在打字、刚发过消息，或是私密窗口，她会跳过。'
       }
     ],
     featuresHeading: {
       kicker: 'WHAT IT CAN DO',
-      title: '把聊天能力放进一个会陪伴的角色外壳。'
+      title: '桌面上的角色，其余能力按需打开。'
     },
     features: [
-      { label: '透明置顶桌宠', text: '像游戏 HUD 一样常驻，不挡住主要窗口。' },
-      { label: '攻略查找', text: '把关卡、报错、术语变成可执行的短建议。' },
-      { label: '流式聊天', text: '回复逐字出现，保留角色感和陪伴节奏。' },
-      { label: '语音对话', text: '语音输入和朗读输出，让角色像在旁边说话。' },
-      { label: '图片理解', text: '截图、题目、界面都可以成为对话上下文。' },
-      { label: '皮肤系统', text: '角色外观独立于能力，可持续扩展不同陪伴形象。' }
+      { label: '无边框置顶窗口', text: '可以拖动。双击打开聊天记录。托盘里有设置和退出。' },
+      { label: '立绘下方就能输入', text: 'Enter 发送。不用先打开聊天记录才能说话。' },
+      { label: '屏幕上是中文', text: '气泡和记录显示中文。日语只用于朗读。' },
+      { label: '语音可以关掉', text: '关闭后不再请求语音。打开时先出文字，再播放声音。' },
+      { label: '看屏幕可以关掉', text: '间隔、发消息是否重新计时、静默多久都可以改。截图不保存在本地。' },
+      { label: '只装你需要的部分', text: 'Windows 包里是本体、可选语音引擎、可选本地聊天安装器。' }
     ],
     demo: {
-      kicker: 'LIVE DESKTOP FEELING',
-      title: '官网展示的不是后台系统，而是产品应该给人的第一感觉。',
-      body: '角色在右下角轻轻漂浮，攻略建议像游戏内通讯一样弹出；读书时变成批注伙伴，工作时则收起情绪，只留下下一步行动。',
-      boardAria: '产品使用场景预览',
-      gameLabel: 'QUEST CLEAR',
-      gameTitle: '深渊回廊 B3',
-      gameText: '还有隐藏宝箱，别急着退出。',
-      readLabel: 'READING NOTE',
-      readTitle: '这段可以理解成：角色记忆开始覆盖现实。',
-      readText: '我帮你整理成三条笔记。',
-      characterAlt: 'epiloguebot 工作模式角色展示'
+      kicker: 'ON THE DESKTOP',
+      title: '她坐在角落里，像还在身边回答。',
+      body: '立绘随台词更换。气泡逐字打出中文。打开语音后才朗读日语。屏幕没什么新变化时，她保持安静。',
+      boardAria: '桌宠使用预览',
+      gameLabel: 'SCREEN GLANCE',
+      gameTitle: '还在写，已经很晚',
+      gameText: '……这么晚了，先休息一下吧。',
+      readLabel: 'ON SCREEN',
+      readTitle: '中文显示在气泡里。',
+      readText: '日语只在打开语音时朗读。',
+      characterAlt: '真红桌宠预览'
+    },
+    download: {
+      baidu: '百度网盘',
+      github: 'GitHub'
     },
     signup: {
-      kicker: 'NEXT BUILD',
-      title: '后台管理页接入前，先把产品气质立住。',
-      body: '注册按钮后续会连接你的后台管理系统。当前官网先承载品牌、设计理念和核心能力表达。',
-      aria: '预约注册 epilogue',
-      cta: '预约注册'
+      kicker: 'WINDOWS',
+      title: '下载 Windows 版真红桌宠。',
+      body: '百度网盘文件 ShinkuPet-Windows.zip，提取码 0721。请先解压外层压缩包：本体必装，语音引擎和本地聊天安装器可选。GitHub 上是源码。'
     }
   }
 }
@@ -234,6 +231,21 @@ const createIconItems = (items, icons) => items.map((item, index) => ({
   ...item,
   icon: icons[index]
 }))
+
+function DownloadChoices({ labels }) {
+  return (
+    <>
+      <a className="primary-cta" href={BAIDU_URL} target="_blank" rel="noopener noreferrer">
+        <span>{labels.baidu}</span>
+        <ChevronRight aria-hidden="true" size={19} />
+      </a>
+      <a className="source-cta" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+        <span>{labels.github}</span>
+        <ChevronRight aria-hidden="true" size={19} />
+      </a>
+    </>
+  )
+}
 
 function App() {
   const [language, setLanguage] = useState('en')
@@ -335,7 +347,13 @@ function App() {
               <a href="#concept">{t.nav.concept}</a>
               <a href="#scenes">{t.nav.scenes}</a>
               <a href="#features">{t.nav.features}</a>
-              <a href={CONSOLE_URL}>{t.nav.signup}</a>
+              <details className="download-menu">
+                <summary>{t.nav.signup}</summary>
+                <div className="download-options">
+                  <a href={BAIDU_URL} target="_blank" rel="noopener noreferrer">{t.download.baidu}</a>
+                  <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">{t.download.github}</a>
+                </div>
+              </details>
             </div>
             <button
               className="language-toggle"
@@ -363,10 +381,7 @@ function App() {
               {t.hero.subcopy}
             </p>
             <div className="hero-actions" data-rise>
-              <a className="primary-cta" href={CONSOLE_URL}>
-                <span>{t.hero.primaryCta}</span>
-                <ChevronRight aria-hidden="true" size={19} />
-              </a>
+              <DownloadChoices labels={t.download} />
               <a className="ghost-cta" href="#concept">
                 {t.hero.secondaryCta}
               </a>
@@ -412,8 +427,8 @@ function App() {
             </p>
           </div>
           <div className="concept-art" aria-label={t.concept.artAria}>
-            <img src={bookClosed} alt={t.concept.bookAlt} />
-            <span>{t.concept.standby}</span>
+            <img src={conceptPortrait} alt={t.concept.portraitAlt} />
+            <span>{t.concept.caption}</span>
           </div>
         </div>
       </section>
@@ -484,10 +499,9 @@ function App() {
             {t.signup.body}
           </p>
         </div>
-        <a className="primary-cta" href={CONSOLE_URL} aria-label={t.signup.aria}>
-          <span>{t.signup.cta}</span>
-          <ChevronRight aria-hidden="true" size={19} />
-        </a>
+        <div className="signup-actions">
+          <DownloadChoices labels={t.download} />
+        </div>
       </section>
     </main>
   )
