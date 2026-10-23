@@ -12,9 +12,57 @@ import {
 import character from './assets/character.png'
 import characterAlt from './assets/character-2.png'
 import conceptPortrait from './assets/character-3.png'
+import featherOne from './assets/feathers/feather-1.png'
+import featherTwo from './assets/feathers/feather-2.png'
+import featherThree from './assets/feathers/feather-3.png'
+import featherFour from './assets/feathers/feather-4.png'
 
 const BAIDU_URL = 'https://pan.baidu.com/s/1wjxTfZ981szhskGTXoOgNA?pwd=0721'
 const GITHUB_URL = 'https://github.com/Asahi-D08/desktop-pet-Epilogue'
+
+const featherImages = [featherOne, featherTwo, featherThree, featherFour]
+
+const featherDrops = [
+  { image: 0, left: 6, size: 92, fall: 24, delay: 3, sway: 46, swayTime: 4.6, tilt: -18, spin: 40, drift: 60, peak: 0.95 },
+  { image: 3, left: 15, size: 34, fall: 19, delay: 11, sway: 28, swayTime: 3.4, tilt: 24, spin: -60, drift: 30, peak: 0.88, far: true },
+  { image: 1, left: 24, size: 70, fall: 27, delay: 17, sway: 52, swayTime: 5.2, tilt: 8, spin: 30, drift: -40, peak: 0.92 },
+  { image: 2, left: 33, size: 42, fall: 21, delay: 6, sway: 34, swayTime: 3.9, tilt: -30, spin: 70, drift: 50, peak: 0.82, far: true },
+  { image: 0, left: 44, size: 58, fall: 26, delay: 21, sway: 40, swayTime: 4.8, tilt: 32, spin: -36, drift: -30, peak: 0.9 },
+  { image: 3, left: 52, size: 40, fall: 18, delay: 9, sway: 30, swayTime: 3.6, tilt: -12, spin: 80, drift: 40, peak: 0.94 },
+  { image: 1, left: 61, size: 48, fall: 23, delay: 2, sway: 44, swayTime: 4.3, tilt: 20, spin: -50, drift: -60, peak: 0.8, far: true },
+  { image: 2, left: 69, size: 54, fall: 25, delay: 14, sway: 38, swayTime: 5, tilt: -24, spin: 44, drift: 30, peak: 0.93 },
+  { image: 0, left: 77, size: 78, fall: 29, delay: 8, sway: 54, swayTime: 5.6, tilt: 10, spin: -30, drift: -50, peak: 0.88 },
+  { image: 3, left: 85, size: 30, fall: 17, delay: 19, sway: 26, swayTime: 3.2, tilt: 36, spin: 90, drift: 20, peak: 0.8, far: true },
+  { image: 1, left: 91, size: 62, fall: 22, delay: 12, sway: 42, swayTime: 4.4, tilt: -8, spin: 40, drift: -70, peak: 0.91 },
+  { image: 2, left: 97, size: 36, fall: 20, delay: 4, sway: 30, swayTime: 3.8, tilt: 18, spin: -70, drift: -40, peak: 0.8, far: true }
+]
+
+function FeatherFall() {
+  return (
+    <div className="feather-fall" aria-hidden="true">
+      {featherDrops.map((drop, index) => (
+        <span
+          key={index}
+          className={drop.far ? 'feather-drop is-far' : 'feather-drop'}
+          style={{
+            '--left': `${drop.left}%`,
+            '--size': `${drop.size}px`,
+            '--fall': `${drop.fall}s`,
+            '--delay': `-${drop.delay}s`,
+            '--sway': `${drop.sway}px`,
+            '--sway-time': `${drop.swayTime}s`,
+            '--tilt': `${drop.tilt}deg`,
+            '--spin': `${drop.spin}deg`,
+            '--drift': `${drop.drift}px`,
+            '--peak': drop.peak
+          }}
+        >
+          <img src={featherImages[drop.image]} alt="" />
+        </span>
+      ))}
+    </div>
+  )
+}
 
 const sceneIcons = [MessageSquareText, Sparkles, Mic2, Eye]
 const featureIcons = [MonitorUp, MessageSquareText, Sparkles, Mic2, Eye, Package]
@@ -24,7 +72,7 @@ const copy = {
     lang: 'en',
     nav: {
       aria: 'Main navigation',
-      brandAria: 'epilogue home',
+      brandAria: 'Epilogue home',
       concept: 'Concept',
       scenes: 'Scenes',
       features: 'Features',
@@ -54,7 +102,7 @@ const copy = {
       kicker: 'PRODUCT THESIS',
       title: 'One character on the desktop, not another chat tab.',
       body:
-        'epilogue is the desktop pet built around Shinku. The first launch asks for a chat API. Replies appear in Chinese beside the portrait, and can be spoken in Japanese. On a timer she may glance at the screen and decide whether to speak. Text chat works before any voice pack is installed.',
+        'Epilogue is the desktop pet built around Shinku. The first launch asks for a chat API. Replies appear in Chinese beside the portrait, and can be spoken in Japanese. On a timer she may glance at the screen and decide whether to speak. Text chat works before any voice pack is installed.',
       artAria: 'Shinku stays on the desktop as a portrait',
       portraitAlt: 'Shinku on the desktop',
       caption: 'on the desktop'
@@ -129,7 +177,7 @@ const copy = {
     lang: 'zh-CN',
     nav: {
       aria: '主导航',
-      brandAria: 'epilogue 首页',
+      brandAria: 'Epilogue 首页',
       concept: '理念',
       scenes: '场景',
       features: '能力',
@@ -159,7 +207,7 @@ const copy = {
       kicker: 'PRODUCT THESIS',
       title: '一个留在桌面上的角色，而不是再开一个聊天页。',
       body:
-        'epilogue 是围绕二阶堂真红做的桌宠。第一次启动先填聊天 API。回复用中文显示在立绘旁边，需要时再用日语朗读。她也可以隔一会儿看一眼屏幕，决定要不要开口。不装语音包，文字聊天也能用。',
+        'Epilogue 是围绕二阶堂真红做的桌宠。第一次启动先填聊天 API。回复用中文显示在立绘旁边，需要时再用日语朗读。她也可以隔一会儿看一眼屏幕，决定要不要开口。不装语音包，文字聊天也能用。',
       artAria: '真红以立绘留在桌面',
       portraitAlt: '真红桌面立绘',
       caption: '留在桌面'
@@ -336,11 +384,12 @@ function App() {
         <div ref={cursorRef} className="cursor-flare" aria-hidden="true" />
         <div className="scanline" aria-hidden="true" />
         <div className="hero-grid" aria-hidden="true" />
+        <FeatherFall />
 
         <nav className="topbar" aria-label={t.nav.aria} data-rise>
           <a className="brand-mark" href="#top" aria-label={t.nav.brandAria}>
             <span className="brand-sigil">E</span>
-            <span>epilogue</span>
+            <span>Epilogue</span>
           </a>
           <div className="topbar-actions">
             <div className="nav-links">
@@ -373,7 +422,7 @@ function App() {
                 <span key={label}>{label}</span>
               ))}
             </div>
-            <h1 id="hero-title" data-rise>epilogue</h1>
+            <h1 id="hero-title" data-rise>Epilogue</h1>
             <p className="hero-lede" data-rise>
               {t.hero.lede}
             </p>

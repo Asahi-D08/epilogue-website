@@ -5,7 +5,7 @@ describe('epilogue landing page', () => {
   it('defaults to English content and keeps signup CTAs wired', () => {
     render(<App />)
 
-    expect(screen.getByRole('heading', { name: /epilogue/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Epilogue' })).toBeInTheDocument()
     expect(screen.getByText(/shinku stays on your desktop/i)).toBeInTheDocument()
     expect(screen.getByText(/talk through your own api/i)).toBeInTheDocument()
     expect(screen.getByText(/japanese voice, optional/i)).toBeInTheDocument()
@@ -18,6 +18,14 @@ describe('epilogue landing page', () => {
     expect(baiduLinks.every(link => link.getAttribute('href') === 'https://pan.baidu.com/s/1wjxTfZ981szhskGTXoOgNA?pwd=0721')).toBe(true)
     expect(githubLinks.every(link => link.getAttribute('href') === 'https://github.com/Asahi-D08/desktop-pet-Epilogue')).toBe(true)
     expect([...baiduLinks, ...githubLinks].every(link => link.getAttribute('target') === '_blank')).toBe(true)
+  })
+
+  it('renders the falling feathers as decoration only', () => {
+    const { container } = render(<App />)
+
+    const featherLayer = container.querySelector('.feather-fall')
+    expect(featherLayer).toHaveAttribute('aria-hidden', 'true')
+    expect(featherLayer.querySelectorAll('.feather-drop img')).toHaveLength(12)
   })
 
   it('toggles to Chinese from the right-side language control', () => {
